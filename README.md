@@ -113,10 +113,9 @@ SQL filters also use filter-aware joins through a compatibility path. Their quer
 counts and transaction behavior can differ; the aggregate snapshot guarantee does
 not apply to them. Custom reports can still use `CustomReportEvent` as described below.
 
-See the [local benchmark instructions](tests/Performance/README.md) to verify the
-calculation with 30,000 accepted annual orders by default, or at most 50,000, plus
-four excluded control orders. This optional SQL benchmark is not an HTTP or
-production latency guarantee and does not load fixtures automatically in CI.
+Unit regression tests cover financial totals, distinct order counts, snapshot
+lifecycle and compatibility paths. Run `make test.phpunit` after installing the
+development dependencies and configuring the test application.
 
 ### Global sales report
 
