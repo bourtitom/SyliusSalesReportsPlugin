@@ -147,5 +147,19 @@ An event is available to add your custom reports, see `CustomReportEvent` class 
 
 ## Contributing
 
+### Test dependency security exceptions
+
+The test application targets Sylius 1.14. Four API Platform advisories are
+explicitly ignored in the root Composer configuration and copied to generated
+test applications: `PKSA-8kfs-m8zw-ggzs`, `PKSA-3ncz-km6v-5vjr`,
+`PKSA-gs8r-6kz6-pp56` and `PKSA-gnn4-pxdg-q76m`.
+These are accepted risks for the test environment, not security fixes.
+All other advisories remain blocking. CI uses Composer audit so that the same
+exceptions apply during dependency resolution and security checks.
+
+Composer does not inherit a dependency's configuration: installing this plugin
+does not apply these exceptions to a consuming application. Do not copy them to
+production applications. Review them when upgrading the test dependencies.
+
 You can open an issue or a Pull Request if you want! 😘  
 Thank you!
